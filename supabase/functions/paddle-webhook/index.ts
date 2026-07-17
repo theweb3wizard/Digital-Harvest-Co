@@ -1,11 +1,30 @@
 import { serve } from "https://deno.land/std@0.208.0/http/server.ts";
-import { createClient } from "@supabase/supabase-js";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const PADDLE_WEBHOOK_SECRET = Deno.env.get("PADDLE_WEBHOOK_SECRET")!;
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+interface PaddleWebhookPayload {
+  event_type: string;
+  data: {
+    id: string;
+    items: Array<{
+      price: { id: string };
+      product: { id: string };
+    }>;
+    customer: {
+      email: string;
+      name: string | null;
+    };
+    details: {
+      line_items: Array<{
+        price: { id: string };
+        product: { id: string };
+        total: string;
+      }>;
+    };
+    currency_code: string;
+    total: string;
+    status: string;
+  };
+}
 
 serve(async (req) => {
   if (req.method !== "POST") {
@@ -13,97 +32,136 @@ serve(async (req) => {
   }
 
   try {
-    const body = await req.json();
+    const webhookSecret = Deno.env.get("PADDLE_WEBHOOK_SECRET");
+    if (!webhookSecret) {
+      throw new Error("PADDLE_WEBHOOK_SECRET not set");
+    }
 
-    // Verify Paddle signature
-    const signature = req.headers.get("paddle-signature");
-    if (!verifyPaddleSignature(body, signature, PADDLE_WEBHOOK_SECRET)) {
+    const rawBody = await req.text();
+    const signature = req.headers.get("paddle-signature") || "";
+
+    const isValid = validateWebhookSignature(rawBody, signature, webhookSecret);
+    if (!isValid) {
       return new Response("Invalid signature", { status: 401 });
     }
 
-    const eventType = body.event_type;
+    const payload: PaddleWebhookPayload = JSON.parse(rawBody);
 
-    // Handle completed purchase
-    if (eventType === "transaction.completed") {
-      const data = body.data;
-      const email = data.customer.email;
-      const name = data.customer.name;
-      const amount = data.details?.totals?.subtotal
-        ? parseFloat(data.details.totals.subtotal) / 100
-        : 0;
-      const paddleOrderId = data.id;
-      const productSlug = data.items?.[0]?.product?.custom_data?.slug;
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-      if (!email || !paddleOrderId || !productSlug) {
-        return new Response("Missing required fields", { status: 400 });
+    switch (payload.event_type) {
+      case "transaction.completed": {
+        const transaction = payload.data;
+        const customerEmail = transaction.customer.email;
+        const customerName = transaction.customer.name;
+
+        let { data: customer } = await supabase
+          .from("customers")
+          .select("id")
+          .eq("email", customerEmail)
+          .single();
+
+        if (!customer) {
+          const { data: newCustomer } = await supabase
+            .from("customers")
+            .insert({ email: customerEmail, name: customerName })
+            .select("id")
+            .single();
+          customer = newCustomer;
+        }
+
+        if (!customer) throw new Error("Failed to create/find customer");
+
+        for (const item of transaction.details.line_items) {
+          const { data: product } = await supabase
+            .from("products")
+            .select("id")
+            .eq("paddle_price_id", item.price.id)
+            .single();
+
+          if (!product) {
+            console.warn(`No product found for price ID: ${item.price.id}`);
+            continue;
+          }
+
+          const { error: orderError } = await supabase.from("orders").insert({
+            customer_id: customer.id,
+            product_id: product.id,
+            paddle_order_id: transaction.id,
+            amount: parseFloat(item.total),
+            currency: transaction.currency_code,
+            status: "completed",
+          });
+
+          if (orderError) {
+            console.error("Order insert error:", orderError);
+          }
+        }
+        break;
       }
 
-      // Upsert customer
-      const { data: customer } = await supabase
-        .from("customers")
-        .upsert({ email, name }, { onConflict: "email", ignoreDuplicates: false })
-        .select("id")
-        .single();
-
-      // Get product
-      const { data: product } = await supabase
-        .from("products")
-        .select("id")
-        .eq("slug", productSlug)
-        .single();
-
-      if (customer && product) {
-        // Create order
-        await supabase.from("orders").upsert({
-          customer_id: customer.id,
-          product_id: product.id,
-          paddle_order_id: paddleOrderId,
-          amount,
-          status: "completed",
-        }, { onConflict: "paddle_order_id" });
-      }
-    }
-
-    // Handle refund
-    if (eventType === "transaction.refunded" || eventType === "transaction.reversed") {
-      const paddleOrderId = body.data?.id;
-      if (paddleOrderId) {
-        await supabase
+      case "transaction.updated":
+      case "transaction.refunded": {
+        const { error: refundError } = await supabase
           .from("orders")
           .update({ status: "refunded" })
-          .eq("paddle_order_id", paddleOrderId);
+          .eq("paddle_order_id", payload.data.id);
+
+        if (refundError) {
+          console.error("Refund update error:", refundError);
+        }
+        break;
       }
     }
 
-    return new Response("OK", { status: 200 });
+    return new Response(JSON.stringify({ ok: true }), {
+      headers: { "Content-Type": "application/json" },
+      status: 200,
+    });
   } catch (err) {
     console.error("Webhook error:", err);
-    return new Response("Internal error", { status: 500 });
+    return new Response(JSON.stringify({ error: "Internal server error" }), {
+      headers: { "Content-Type": "application/json" },
+      status: 500,
+    });
   }
 });
 
-function verifyPaddleSignature(
-  body: unknown,
-  signature: string | null,
+function validateWebhookSignature(
+  rawBody: string,
+  signatureHeader: string,
   secret: string
 ): boolean {
-  if (!signature) return false;
   try {
+    const parts = signatureHeader.split(";");
+    const ts = parts.find((p) => p.startsWith("ts="))?.split("=")[1];
+    const h1 = parts.find((p) => p.startsWith("h1="))?.split("=")[1];
+    if (!ts || !h1) return false;
+
+    const signedPayload = `${ts}:${rawBody}`;
     const encoder = new TextEncoder();
-    const key = encoder.encode(secret);
-    const ts = (body as Record<string, unknown>).timestamp as string;
-    const payload = `${ts}:${JSON.stringify((body as Record<string, unknown>).data || body)}`;
-    const expected = crypto.subtle
-      .importKey("raw", key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
-      .then((k: CryptoKey) => crypto.subtle.sign("HMAC", k, encoder.encode(payload)))
-      .then((sig: ArrayBuffer) => {
-        const hex = Array.from(new Uint8Array(sig))
-          .map((b) => b.toString(16).padStart(2, "0"))
-          .join("");
-        return hex === signature;
-      });
-    return expected;
+    const keyData = encoder.encode(secret);
+    const messageData = encoder.encode(signedPayload);
+
+    return crypto.subtle
+      .importKey("raw", keyData, { name: "HMAC", hash: "SHA-256" }, false, [
+        "verify",
+      ])
+      .then((key) =>
+        crypto.subtle.verify("HMAC", key, hexToBuffer(h1), messageData)
+      )
+      .catch(() => false);
   } catch {
     return false;
   }
+}
+
+function hexToBuffer(hex: string): ArrayBuffer {
+  const bytes = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < hex.length; i += 2) {
+    bytes[i / 2] = parseInt(hex.substring(i, i + 2), 16);
+  }
+  return bytes.buffer;
 }

@@ -54,7 +54,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 })
     }
 
-    const filePath = `products/${slug}.pdf`
+    const filePath = `${slug}.pdf`
 
     const { data: signedUrlData, error: signedUrlError } = await admin
       .storage
