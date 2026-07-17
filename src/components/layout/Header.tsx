@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 const navLinks = [
   { href: '/', label: 'Shop' },
@@ -9,8 +10,15 @@ export default function Header() {
   return (
     <header className="border-b border-sage/20 bg-cream">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="font-serif text-xl font-bold tracking-tight text-charcoal">
-          Digital Harvest Co.
+        <Link href="/" className="flex items-center gap-2.5">
+          <Image
+            src="/logo.svg"
+            alt="Digital Harvest Co."
+            width={180}
+            height={40}
+            className="h-8 w-auto"
+            priority
+          />
         </Link>
         <nav className="flex items-center gap-6">
           {navLinks.map((link) => (

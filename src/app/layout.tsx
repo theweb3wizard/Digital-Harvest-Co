@@ -20,6 +20,9 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: 'Digital Harvest Co. — Thoughtfully Crafted Digital Products',
   description: 'Planners, logs, and systems designed for students, nonprofits, and chronic illness management.',
+  icons: {
+    icon: '/logo-icon.svg',
+  },
 }
 
 const organizationSchema = {

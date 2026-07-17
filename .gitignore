@@ -13,3 +13,14 @@ etsy_search_tags.txt
 # Build artifacts
 dist/
 build/
+
+# Next.js
+/.next/
+next-env.d.ts
+
+# Environment files
+.env.local
+.env*.local
+
+# Research notes
+research/

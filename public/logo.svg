@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" fill="none">
+  <path d="M12 2C12 2 4 10 4 18C4 22.4183 7.58172 26 12 26C16.4183 26 20 22.4183 20 18C20 10 12 2 12 2Z" fill="#7A8B6B"/>
+  <path d="M12 26V30M12 30H8M12 30H16" stroke="#7A8B6B" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="12" cy="17" r="3" fill="#C1664D"/>
+  <text x="30" y="22" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#2C2C2C" letter-spacing="0.5">Digital Harvest Co.</text>
+</svg>

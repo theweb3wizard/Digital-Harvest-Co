@@ -89,14 +89,13 @@ function verifyPaddleSignature(
 ): boolean {
   if (!signature) return false;
   try {
-    const crypto = (globalThis as any).crypto;
     const encoder = new TextEncoder();
     const key = encoder.encode(secret);
-    const ts = body.timestamp;
-    const payload = `${ts}:${JSON.stringify(body.data || body)}`;
+    const ts = (body as Record<string, unknown>).timestamp as string;
+    const payload = `${ts}:${JSON.stringify((body as Record<string, unknown>).data || body)}`;
     const expected = crypto.subtle
       .importKey("raw", key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
-      .then((k: any) => crypto.subtle.sign("HMAC", k, encoder.encode(payload)))
+      .then((k: CryptoKey) => crypto.subtle.sign("HMAC", k, encoder.encode(payload)))
       .then((sig: ArrayBuffer) => {
         const hex = Array.from(new Uint8Array(sig))
           .map((b) => b.toString(16).padStart(2, "0"))
