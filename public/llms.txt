@@ -1,0 +1,23 @@
+# Digital Harvest Co.
+
+Thoughtfully crafted digital products — planners, trackers, templates, and systems for students, nonprofits, and chronic illness management.
+
+## Products
+
+- ADHD Daily Planner for College Students: https://digital-harvest-co.vercel.app/product/adhd-daily-planner-college-students
+- Nonprofit Grant Writing Checklist & Template Kit: https://digital-harvest-co.vercel.app/product/nonprofit-grant-writing-template-kit
+- Hashimoto's Thyroid Food-Mood Tracker: https://digital-harvest-co.vercel.app/product/hashimoto-thyroid-food-mood-tracker
+- Post-Exertional Malaise (PEM) Tracker: https://digital-harvest-co.vercel.app/product/post-exertional-malaise-tracker
+- Apartment Balcony Vegetable Gardening for Renters: https://digital-harvest-co.vercel.app/product/apartment-balcony-vegetable-gardening
+
+## Blog
+
+- How to Study with ADHD in College: A System That Actually Works: https://digital-harvest-co.vercel.app/blog/how-to-study-with-adhd-in-college
+- How to Write Your First Nonprofit Grant (Template Included): https://digital-harvest-co.vercel.app/blog/how-to-write-first-nonprofit-grant
+- How to Track Hashimoto's Flares: A Complete Guide: https://digital-harvest-co.vercel.app/blog/how-to-track-hashimoto-flares
+- How to Calculate Your Energy Envelope with ME/CFS: https://digital-harvest-co.vercel.app/blog/how-to-calculate-energy-envelope
+- Renter-Friendly Balcony Garden Ideas (No-Drill Setup): https://digital-harvest-co.vercel.app/blog/renter-friendly-balcony-garden-ideas
+
+## About
+
+Digital Harvest Co. makes thoughtfully crafted digital products for underserved niches — neurodivergent students, small nonprofits, people managing chronic illness, and urban renters growing food on apartment balconies. Every product is designed to be practical, printable or device-friendly, and built from real experience with the problem it solves.

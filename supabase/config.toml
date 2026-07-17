@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "paddle-webhook": {
+      "entry": "supabase/functions/paddle-webhook/index.ts"
+    }
+  }
+}
