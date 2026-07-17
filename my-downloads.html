@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Downloads — Digital Harvest Co.</title>
+  <meta name="description" content="Access your Digital Harvest Co. purchases." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { DEFAULT: '#F3EFE0', light: '#F9F7F0' },
+            charcoal: { DEFAULT: '#2D2D2D', light: '#4A4A4A' },
+            terracotta: { DEFAULT: '#C67B5C', light: '#D49A7A', dark: '#A05F42' },
+            sage: { DEFAULT: '#6B7B3C', light: '#8A9B5E' },
+            sand: '#E8E0D0',
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          maxWidth: { content: '1280px' },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  </style>
+</head>
+<body class="bg-cream text-charcoal font-sans">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-5 focus:py-3 focus:bg-terracotta focus:text-white focus:rounded-xl focus:text-sm focus:font-medium focus:outline-none focus:shadow-lg">Skip to main content</a>
+
+  <header class="border-b border-sand/60 bg-cream/90 backdrop-blur-md">
+    <nav class="max-w-content mx-auto px-5 sm:px-8 lg:px-10 h-16 sm:h-18 flex items-center justify-between" aria-label="Main navigation">
+      <a href="/" class="font-serif text-xl sm:text-2xl font-semibold text-charcoal tracking-tight hover:text-terracotta transition-colors">Digital Harvest Co.</a>
+      <div class="flex items-center gap-4 sm:gap-6">
+        <a href="/" class="text-sm font-medium text-charcoal/60 hover:text-charcoal transition-colors hidden sm:block">Home</a>
+        <a href="/#products" class="inline-flex items-center gap-2 bg-terracotta text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-terracotta-dark transition-colors shadow-sm">Browse Products</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="max-w-2xl mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16">
+    <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mb-2">My Downloads</h1>
+    <p class="text-charcoal/60 mb-10">Sign in with the email you used at checkout to access your purchases.</p>
+
+    <div id="auth-section">
+      <!-- Logged out state -->
+      <div id="login-form" class="bg-white rounded-2xl border border-sand/50 p-8 shadow-sm">
+        <h2 class="font-serif text-xl font-semibold text-charcoal mb-2">Enter your email</h2>
+        <p class="text-sm text-charcoal/60 mb-6">We'll send you a magic link to sign in instantly. No password needed.</p>
+        <form id="magic-link-form" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-sm font-medium text-charcoal mb-1.5">Email address</label>
+            <input id="login-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl border border-sand/60 bg-white text-sm text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage" />
+          </div>
+          <button type="submit" class="w-full bg-sage text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-sage/90 transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2 focus-visible:ring-offset-cream">
+            Send Magic Link
+          </button>
+        </form>
+        <p id="magic-status" class="text-sm text-center mt-4 hidden"></p>
+      </div>
+
+      <!-- Logged in state -->
+      <div id="downloads-list" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-sand/50 p-6 shadow-sm">
+          <p class="text-center text-charcoal/50 py-4">Loading your purchases...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-sand/60">
+    <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-10 py-10">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-charcoal/50">
+        <p>&copy; 2026 Digital Harvest Co.</p>
+        <div class="flex items-center gap-4">
+          <a href="/" class="hover:text-terracotta transition-colors">Home</a>
+          <a href="/#products" class="hover:text-terracotta transition-colors">Products</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://cjzbsqbxbaxtsficmpko.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqemJzcWJ4YmF4dHNmaWNtcGtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyMzYzNjgsImV4cCI6MjA5OTgxMjM2OH0.kGkN7mA4faBClqVQ0onm8wvKt8RYGE5-i5yECbCBzL0';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const DOWNLOAD_MAP = {
+      'sourdough-baking-log': '/downloads/sourdough-baking-log.pdf',
+      'adhd-entrepreneur-focus-os': '/downloads/adhd-focus-os.pdf',
+      'jewelry-inventory-tracker': '/downloads/jewelry-inventory-tracker.pdf',
+    };
+
+    const loginForm = document.getElementById('login-form');
+    const downloadsList = document.getElementById('downloads-list');
+    const magicForm = document.getElementById('magic-link-form');
+    const magicStatus = document.getElementById('magic-status');
+
+    async function checkSession() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session?.user) {
+        showDownloads(session.user.email);
+      } else {
+        loginForm.classList.remove('hidden');
+        downloadsList.classList.add('hidden');
+      }
+    }
+
+    magicForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      magicStatus.classList.remove('hidden');
+      magicStatus.textContent = 'Sending magic link...';
+      magicStatus.className = 'text-sm text-center mt-4 text-charcoal/60';
+
+      const { error } = await supabaseClient.auth.signInWithOtp({
+        email,
+        options: { shouldCreateUser: true },
+      });
+
+      if (error) {
+        magicStatus.textContent = error.message;
+        magicStatus.className = 'text-sm text-center mt-4 text-red-500';
+      } else {
+        magicStatus.textContent = 'Magic link sent! Check your inbox (and spam folder).';
+        magicStatus.className = 'text-sm text-center mt-4 text-sage font-medium';
+      }
+    });
+
+    async function showDownloads(email) {
+      loginForm.classList.add('hidden');
+      downloadsList.classList.remove('hidden');
+
+      downloadsList.innerHTML = `
+        <div class="bg-white rounded-2xl border border-sand/50 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-serif text-xl font-semibold text-charcoal">Your purchases</h2>
+            <button id="sign-out-btn" class="text-xs text-charcoal/50 hover:text-charcoal transition-colors">Sign out</button>
+          </div>
+          <div id="orders-container">
+            <p class="text-center text-charcoal/50 py-4">Loading your purchases...</p>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('sign-out-btn').addEventListener('click', async () => {
+        await supabaseClient.auth.signOut();
+        window.location.reload();
+      });
+
+      const { data: orders } = await supabaseClient
+        .from('orders')
+        .select('amount, created_at, status, products(name, slug, file_path)')
+        .eq('customer_id', `(select id from customers where email = '${email}')`);
+
+      const container = document.getElementById('orders-container');
+
+      if (!orders || orders.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8">
+            <p class="text-charcoal/60 mb-4">No purchases found for this email.</p>
+            <a href="/#products" class="inline-flex items-center gap-2 bg-terracotta text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-terracotta-dark transition-colors">Browse Products</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = orders.map(o => `
+        <div class="flex items-center justify-between py-4 border-b border-sand/40 last:border-0">
+          <div>
+            <p class="font-medium text-charcoal">${o.products?.name || 'Product'}</p>
+            <p class="text-xs text-charcoal/50">Purchased ${new Date(o.created_at).toLocaleDateString()} &middot; $${parseFloat(o.amount).toFixed(2)}</p>
+          </div>
+          <a href="${DOWNLOAD_MAP[o.products?.slug] || '#'}" class="inline-flex items-center gap-1.5 bg-sage text-white px-4 py-2 rounded-full text-xs font-semibold hover:bg-sage/90 transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Download
+          </a>
+        </div>
+      `).join('');
+    }
+
+    // Listen for auth state changes (after magic link redirect)
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_IN' && session?.user) {
+        showDownloads(session.user.email);
+      }
+    });
+
+    checkSession();
+  </script>
+</body>
+</html>

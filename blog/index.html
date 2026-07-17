@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Digital Harvest Co. | Tips, Guides &amp; Inspiration for Creators</title>
+  <meta name="description" content="Practical guides and tips for bakers, entrepreneurs, and makers. Learn sourdough science, productivity systems, inventory management, and more." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.digitalharvest.co/blog/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.digitalharvest.co/blog/" />
+  <meta property="og:title" content="Blog — Digital Harvest Co." />
+  <meta property="og:description" content="Practical guides and tips for bakers, entrepreneurs, and makers." />
+  <meta property="og:site_name" content="Digital Harvest Co." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { DEFAULT: '#F3EFE0', light: '#F9F7F0' },
+            charcoal: { DEFAULT: '#2D2D2D', light: '#4A4A4A' },
+            terracotta: { DEFAULT: '#C67B5C', light: '#D49A7A', dark: '#A05F42' },
+            sage: { DEFAULT: '#6B7B3C', light: '#8A9B5E' },
+            sand: '#E8E0D0',
+            wheat: '#D4C4A8',
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          maxWidth: { content: '1280px' },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+    .fade-in-d1 { animation-delay: 0.1s; opacity: 0; }
+    .fade-in-d2 { animation-delay: 0.2s; opacity: 0; }
+    .fade-in-d3 { animation-delay: 0.3s; opacity: 0; }
+    .fade-in-d4 { animation-delay: 0.4s; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .fade-in, .fade-in-d1, .fade-in-d2, .fade-in-d3, .fade-in-d4 { animation: none; opacity: 1; } }
+  </style>
+</head>
+<body class="bg-cream text-charcoal font-sans">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-5 focus:py-3 focus:bg-terracotta focus:text-white focus:rounded-xl focus:text-sm focus:font-medium focus:outline-none focus:shadow-lg">Skip to main content</a>
+
+  <header class="border-b border-sand/60 bg-cream/90 backdrop-blur-md">
+    <nav class="max-w-content mx-auto px-5 sm:px-8 lg:px-10 h-16 sm:h-18 flex items-center justify-between" aria-label="Main navigation">
+      <a href="/" class="font-serif text-xl sm:text-2xl font-semibold text-charcoal tracking-tight hover:text-terracotta transition-colors">Digital Harvest Co.</a>
+      <div class="flex items-center gap-4 sm:gap-6">
+        <a href="/" class="text-sm font-medium text-charcoal/60 hover:text-charcoal transition-colors hidden sm:block">Home</a>
+        <a href="/#products" class="inline-flex items-center gap-2 bg-terracotta text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-terracotta-dark transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-cream">
+          Browse Products
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="max-w-content mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16">
+
+    <div class="max-w-2xl mb-12">
+      <nav class="flex items-center gap-2 text-xs sm:text-sm text-charcoal/40 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-terracotta transition-colors">Home</a>
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        <span class="text-charcoal/60">Blog</span>
+      </nav>
+      <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-charcoal mb-3 leading-tight">From the journal</h1>
+      <p class="text-lg text-charcoal/60 leading-relaxed">Tips, guides, and inspiration for bakers, entrepreneurs, and makers — plus a peek behind the scenes at Digital Harvest Co.</p>
+    </div>
+
+    <div class="space-y-5 sm:space-y-6">
+      <article class="bg-white rounded-2xl border border-sand/50 p-6 sm:p-8 hover:shadow-md transition-shadow duration-300 fade-in">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-charcoal/50 mb-3">
+          <span class="inline-flex items-center bg-terracotta/10 text-terracotta font-semibold px-2.5 py-1 rounded-full">Productivity</span>
+          <span class="text-charcoal/40">&middot;</span>
+          <span>July 13, 2026</span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mb-2">
+          <a href="/blog/adhd-entrepreneur-productivity.html" class="hover:text-terracotta transition-colors">Building a Productivity System That Actually Works for ADHD Brains</a>
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/60 leading-relaxed mb-4 max-w-2xl">Standard productivity advice fails neurodivergent entrepreneurs. Here's what actually works — a framework built for how your brain works, not against it.</p>
+        <a href="/blog/adhd-entrepreneur-productivity.html" class="inline-flex items-center gap-1 text-sm font-semibold text-terracotta hover:text-terracotta-dark transition-colors">Read more &rarr;</a>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-sand/50 p-6 sm:p-8 hover:shadow-md transition-shadow duration-300 fade-in fade-in-d1">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-charcoal/50 mb-3">
+          <span class="inline-flex items-center bg-sage/10 text-sage font-semibold px-2.5 py-1 rounded-full">Baking</span>
+          <span class="text-charcoal/40">&middot;</span>
+          <span>July 6, 2026</span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mb-2">
+          <a href="/blog/sourdough-starter-tracking-guide.html" class="hover:text-terracotta transition-colors">How to Track Your Sourdough Starter for Perfect Bread Every Time</a>
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/60 leading-relaxed mb-4 max-w-2xl">Learn how to track feeding ratios, temperature, hydration, and rise times to achieve consistent, bakery-quality sourdough at home. Includes detailed reference charts and a simple daily tracking routine.</p>
+        <a href="/blog/sourdough-starter-tracking-guide.html" class="inline-flex items-center gap-1 text-sm font-semibold text-terracotta hover:text-terracotta-dark transition-colors">Read more &rarr;</a>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-sand/50 p-6 sm:p-8 hover:shadow-md transition-shadow duration-300 fade-in fade-in-d1">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-charcoal/50 mb-3">
+          <span class="inline-flex items-center bg-sage/10 text-sage font-semibold px-2.5 py-1 rounded-full">Crafts</span>
+          <span class="text-charcoal/40">&middot;</span>
+          <span>June 29, 2026</span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mb-2">
+          <a href="/blog/jewelry-inventory-tips.html" class="hover:text-terracotta transition-colors">Why Most Jewelry Makers Lose Money (And How to Fix It)</a>
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/60 leading-relaxed mb-4 max-w-2xl">The #1 reason jewelry businesses fail is not knowing their true costs. Learn how to track material costs, price correctly, and actually make a profit.</p>
+        <a href="/blog/jewelry-inventory-tips.html" class="inline-flex items-center gap-1 text-sm font-semibold text-terracotta hover:text-terracotta-dark transition-colors">Read more &rarr;</a>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-sand/50 p-6 sm:p-8 hover:shadow-md transition-shadow duration-300 fade-in fade-in-d2">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-charcoal/50 mb-3">
+          <span class="inline-flex items-center bg-terracotta/10 text-terracotta font-semibold px-2.5 py-1 rounded-full">Troubleshooting</span>
+          <span class="text-charcoal/40">&middot;</span>
+          <span>June 22, 2026</span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mb-2">
+          <a href="/blog/sourdough-troubleshooting-guide.html" class="hover:text-terracotta transition-colors">Sourdough Troubleshooting: The Complete Guide to Fixing Flat Bread, Dense Crumb &amp; Over-Proofing</a>
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/60 leading-relaxed mb-4 max-w-2xl">Diagnose and fix the most common sourdough problems with this comprehensive guide. Covers weak starter, under-fermentation, over-proofing, weak gluten, shaping issues, steam problems, and more.</p>
+        <a href="/blog/sourdough-troubleshooting-guide.html" class="inline-flex items-center gap-1 text-sm font-semibold text-terracotta hover:text-terracotta-dark transition-colors">Read more &rarr;</a>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-sand/50 p-6 sm:p-8 hover:shadow-md transition-shadow duration-300 fade-in fade-in-d2">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-charcoal/50 mb-3">
+          <span class="inline-flex items-center bg-sage/10 text-sage font-semibold px-2.5 py-1 rounded-full">Education</span>
+          <span class="text-charcoal/40">&middot;</span>
+          <span>June 15, 2026</span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mb-2">
+          <a href="/blog/sourdough-hydration-guide.html" class="hover:text-terracotta transition-colors">Sourdough Hydration 101: What It Is &amp; Why It Matters for Your Bread</a>
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/60 leading-relaxed mb-4 max-w-2xl">Everything you need to know about sourdough hydration — how to calculate it, how it affects your dough, what the different ranges mean, and what percentage is right for your skill level.</p>
+        <a href="/blog/sourdough-hydration-guide.html" class="inline-flex items-center gap-1 text-sm font-semibold text-terracotta hover:text-terracotta-dark transition-colors">Read more &rarr;</a>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-sand/50 p-6 sm:p-8 hover:shadow-md transition-shadow duration-300 fade-in fade-in-d3">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-charcoal/50 mb-3">
+          <span class="inline-flex items-center bg-terracotta/10 text-terracotta font-semibold px-2.5 py-1 rounded-full">Lifestyle</span>
+          <span class="text-charcoal/40">&middot;</span>
+          <span>June 8, 2026</span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mb-2">
+          <a href="/blog/cottagecore-baking-journal.html" class="hover:text-terracotta transition-colors">The Cottagecore Baker's Guide to a Beautiful &amp; Organized Kitchen</a>
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/60 leading-relaxed mb-4 max-w-2xl">Discover how to bring cottagecore warmth and organization to your kitchen with digital planning tools, sourdough journals, and thoughtful systems that reduce stress and make baking more enjoyable.</p>
+        <a href="/blog/cottagecore-baking-journal.html" class="inline-flex items-center gap-1 text-sm font-semibold text-terracotta hover:text-terracotta-dark transition-colors">Read more &rarr;</a>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-sand/50 p-6 sm:p-8 hover:shadow-md transition-shadow duration-300 fade-in fade-in-d3">
+        <div class="flex flex-wrap items-center gap-3 text-xs text-charcoal/50 mb-3">
+          <span class="inline-flex items-center bg-sage/10 text-sage font-semibold px-2.5 py-1 rounded-full">Comparison</span>
+          <span class="text-charcoal/40">&middot;</span>
+          <span>June 1, 2026</span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mb-2">
+          <a href="/blog/printable-vs-digital-sourdough.html" class="hover:text-terracotta transition-colors">Digital vs Printable Sourdough Journals: Which Is Right for You?</a>
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/60 leading-relaxed mb-4 max-w-2xl">An honest comparison of digital and printable sourdough journals — pros, cons, and how to choose based on your baking workflow and personal preferences.</p>
+        <a href="/blog/printable-vs-digital-sourdough.html" class="inline-flex items-center gap-1 text-sm font-semibold text-terracotta hover:text-terracotta-dark transition-colors">Read more &rarr;</a>
+      </article>
+    </div>
+  </main>
+
+  <footer class="border-t border-sand/60">
+    <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-10 py-10">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-charcoal/50">
+        <p>&copy; 2026 Digital Harvest Co.</p>
+        <div class="flex items-center gap-4">
+          <a href="/" class="hover:text-terracotta transition-colors">Home</a>
+          <a href="/#products" class="hover:text-terracotta transition-colors">Products</a>
+          <a href="/#faq" class="hover:text-terracotta transition-colors">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

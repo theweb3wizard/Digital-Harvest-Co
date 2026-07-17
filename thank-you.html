@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You — Digital Harvest Co.</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { DEFAULT: '#F3EFE0', light: '#F9F7F0' },
+            charcoal: { DEFAULT: '#2D2D2D', light: '#4A4A4A' },
+            terracotta: { DEFAULT: '#C67B5C', light: '#D49A7A', dark: '#A05F42' },
+            sage: { DEFAULT: '#6B7B3C', light: '#8A9B5E' },
+            sand: '#E8E0D0',
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          maxWidth: { content: '1280px' },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  </style>
+</head>
+<body class="bg-cream text-charcoal font-sans">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-5 focus:py-3 focus:bg-terracotta focus:text-white focus:rounded-xl focus:text-sm focus:font-medium focus:outline-none focus:shadow-lg">Skip to main content</a>
+
+  <header class="border-b border-sand/60 bg-cream/90 backdrop-blur-md">
+    <nav class="max-w-content mx-auto px-5 sm:px-8 lg:px-10 h-16 sm:h-18 flex items-center justify-between" aria-label="Main navigation">
+      <a href="/" class="font-serif text-xl sm:text-2xl font-semibold text-charcoal tracking-tight hover:text-terracotta transition-colors">Digital Harvest Co.</a>
+    </nav>
+  </header>
+
+  <main id="main" class="max-w-2xl mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24 text-center">
+    <div class="bg-white rounded-3xl border border-sand/50 p-8 sm:p-12 shadow-sm">
+      <div class="w-16 h-16 rounded-full bg-sage/15 flex items-center justify-center mx-auto mb-6">
+        <svg class="w-8 h-8 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mb-3">Thank you for your purchase!</h1>
+      <p class="text-base sm:text-lg text-charcoal/70 mb-2">Your order is being processed.</p>
+      <p class="text-sm text-charcoal/60 mb-8">You'll receive an email from Paddle with your download link shortly. You can also access your purchases anytime from the <a href="/my-downloads.html" class="text-terracotta hover:underline font-medium">My Downloads</a> page using the same email.</p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="/my-downloads.html" class="inline-flex items-center gap-2 bg-sage text-white px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-sage/90 transition-colors shadow-sm">
+          Go to My Downloads
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="/#products" class="inline-flex items-center gap-2 border-2 border-charcoal/15 text-charcoal px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-charcoal hover:text-white transition-colors">
+          Browse More Products
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-sand/60">
+    <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-10 py-10">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-charcoal/50">
+        <p>&copy; 2026 Digital Harvest Co.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

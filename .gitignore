@@ -1,0 +1,15 @@
+node_modules/
+.env
+.DS_Store
+
+# Product files — never commit digital goods being sold
+*.pdf
+
+# Market research — contains competitive intelligence
+E-commerce_Market_Research_Report*.md
+sourdough_research_findings.txt
+etsy_search_tags.txt
+
+# Build artifacts
+dist/
+build/

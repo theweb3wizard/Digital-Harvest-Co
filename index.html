@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Harvest Co. — Thoughtfully Crafted Digital Products</title>
+  <meta name="description" content="Practical, well-crafted digital products for makers, bakers, and creators. Journals, trackers, and planners designed to help you do what you love, better." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.digitalharvest.co/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.digitalharvest.co/" />
+  <meta property="og:title" content="Digital Harvest Co. — Thoughtfully Crafted Digital Products" />
+  <meta property="og:description" content="Practical, well-crafted digital products for makers, bakers, and creators." />
+  <meta property="og:site_name" content="Digital Harvest Co." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Digital Harvest Co. — Digital Products" />
+  <meta name="twitter:description" content="Practical digital products for makers, bakers, and creators." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { DEFAULT: '#F3EFE0', light: '#F9F7F0' },
+            charcoal: { DEFAULT: '#2D2D2D', light: '#4A4A4A' },
+            terracotta: { DEFAULT: '#C67B5C', light: '#D49A7A', dark: '#A05F42' },
+            sage: { DEFAULT: '#6B7B3C', light: '#8A9B5E' },
+            sand: '#E8E0D0',
+            wheat: '#D4C4A8',
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          maxWidth: { content: '1280px' },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.6s ease-out forwards; }
+    .fade-in-d1 { animation-delay: 0.1s; opacity: 0; }
+    .fade-in-d2 { animation-delay: 0.2s; opacity: 0; }
+    .fade-in-d3 { animation-delay: 0.3s; opacity: 0; }
+    .fade-in-d4 { animation-delay: 0.4s; opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .fade-in-d1, .fade-in-d2, .fade-in-d3, .fade-in-d4 { animation: none; opacity: 1; }
+    }
+
+    details summary::-webkit-details-marker { display: none; }
+    details summary { list-style: none; }
+    .category-btn.active { background: #C67B5C; color: white; }
+
+    .product-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .product-card:hover { transform: translateY(-4px); }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Digital Harvest Co.",
+    "description": "Thoughtfully crafted digital products for makers, bakers, and creators.",
+    "url": "https://www.digitalharvest.co/",
+    "foundingDate": "2026"
+  }
+  </script>
+</head>
+<body class="bg-cream text-charcoal font-sans">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-5 focus:py-3 focus:bg-terracotta focus:text-white focus:rounded-xl focus:text-sm focus:font-medium focus:outline-none focus:shadow-lg">Skip to main content</a>
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-cream/90 backdrop-blur-md border-b border-sand/60">
+    <nav class="max-w-content mx-auto px-5 sm:px-8 lg:px-10 h-16 sm:h-18 flex items-center justify-between" aria-label="Main navigation">
+      <a href="/" class="font-serif text-xl sm:text-2xl font-semibold text-charcoal tracking-tight hover:text-terracotta transition-colors">Digital Harvest Co.</a>
+      <div class="hidden sm:flex items-center gap-7 text-sm font-medium text-charcoal/70">
+        <a href="#products" class="hover:text-charcoal transition-colors py-2">Products</a>
+        <a href="#blog" class="hover:text-charcoal transition-colors py-2">Blog</a>
+        <a href="#faq" class="hover:text-charcoal transition-colors py-2">FAQ</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/my-downloads.html" class="text-sm font-medium text-charcoal/50 hover:text-charcoal transition-colors hidden sm:block" aria-label="My downloads">Downloads</a>
+        <a href="#products" class="inline-flex items-center gap-2 bg-terracotta text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-terracotta-dark transition-colors shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-cream">
+          Browse Products
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="pt-16 sm:pt-18">
+
+    <!-- ===== Hero ===== -->
+    <section class="max-w-content mx-auto px-5 sm:px-8 lg:px-10 pt-12 sm:pt-16 lg:pt-20 pb-10 sm:pb-14">
+      <div class="bg-white rounded-3xl sm:rounded-4xl border border-sand/50 shadow-sm overflow-hidden">
+        <div class="grid lg:grid-cols-2 gap-0">
+          <div class="px-6 sm:px-10 lg:px-14 pt-10 sm:pt-14 lg:pt-16 pb-8 lg:pb-14">
+            <span class="inline-flex items-center gap-1.5 bg-terracotta/10 text-terracotta text-xs font-semibold tracking-wide uppercase px-3 py-1.5 rounded-full mb-5">Digital Products Studio</span>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.12] tracking-tight text-charcoal mb-4">Thoughtfully crafted <span class="text-terracotta">digital tools</span> for people who make things</h1>
+            <p class="text-base sm:text-lg text-charcoal/70 leading-relaxed max-w-lg mb-6">Journals, trackers, and planners designed to help you master your craft — whether that's baking sourdough, running a business, or making jewelry.</p>
+            <div class="flex flex-col sm:flex-row gap-3 mb-8">
+              <a href="#products" class="inline-flex items-center justify-center gap-2 bg-terracotta text-white px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-terracotta-dark transition-colors shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-cream">
+                Browse All Products
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+              <a href="#featured" class="inline-flex items-center justify-center gap-2 border-2 border-charcoal/15 text-charcoal px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-charcoal hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-cream">
+                See What's New
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-5 text-sm">
+              <div class="flex items-center gap-1.5">
+                <div class="flex -space-x-1">
+                  <div class="w-7 h-7 rounded-full bg-sage/20 border-2 border-white flex items-center justify-center text-xs font-semibold text-sage">S</div>
+                  <div class="w-7 h-7 rounded-full bg-terracotta/20 border-2 border-white flex items-center justify-center text-xs font-semibold text-terracotta">M</div>
+                  <div class="w-7 h-7 rounded-full bg-charcoal/10 border-2 border-white flex items-center justify-center text-xs font-semibold text-charcoal">J</div>
+                </div>
+                <span class="text-charcoal/60 font-medium">Trusted by creators like you</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-charcoal/60">
+                <span class="flex text-amber-500" aria-label="5 stars">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  <svg class="w-4 h-4 fill-current text-amber-500/40" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                </span>
+                <span><strong class="text-charcoal">4.8</strong> <span class="text-charcoal/50">avg. rating</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="relative lg:min-h-full bg-cream-light flex items-center justify-center p-8 sm:p-12 lg:p-14">
+            <div class="relative w-full max-w-sm aspect-[4/5] bg-white rounded-2xl border border-sand/60 shadow-lg flex items-center justify-center overflow-hidden">
+              <div class="text-center px-8">
+                <svg class="w-20 h-20 mx-auto mb-5 text-terracotta/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+                <p class="font-serif text-lg font-medium text-charcoal/50">Your next favorite<br/>digital tool starts here</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section class="max-w-content mx-auto px-5 sm:px-8 lg:px-10 pb-10 sm:pb-14" aria-label="Why shop here">
+      <div class="bg-white rounded-2xl border border-sand/50 py-6 sm:py-8">
+        <p class="text-center text-xs font-semibold tracking-[0.2em] uppercase text-charcoal/40 mb-5">Every product is</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 px-6 sm:px-10">
+          <div class="text-center">
+            <span class="block text-2xl sm:text-3xl font-serif font-bold text-sage">Instant</span>
+            <span class="text-xs sm:text-sm text-charcoal/60">Digital download</span>
+          </div>
+          <div class="text-center">
+            <span class="block text-2xl sm:text-3xl font-serif font-bold text-sage">Thoughtful</span>
+            <span class="text-xs sm:text-sm text-charcoal/60">Designed with care</span>
+          </div>
+          <div class="text-center">
+            <span class="block text-2xl sm:text-3xl font-serif font-bold text-sage">Practical</span>
+            <span class="text-xs sm:text-sm text-charcoal/60">Built for real use</span>
+          </div>
+          <div class="text-center">
+            <span class="block text-2xl sm:text-3xl font-serif font-bold text-sage">Affordable</span>
+            <span class="text-xs sm:text-sm text-charcoal/60">Fairly priced</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Products ===== -->
+    <section id="products" class="scroll-mt-24 max-w-content mx-auto px-5 sm:px-8 lg:px-10 pb-14 sm:pb-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+        <div>
+          <span class="font-sans text-xs tracking-[0.15em] text-terracotta uppercase font-semibold block mb-3">Our Products</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">Tools worth using</h2>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-8" id="category-filters" role="tablist" aria-label="Filter by category">
+        <button class="category-btn active px-4 py-2 rounded-full text-xs font-semibold border border-charcoal/15 text-charcoal/70 hover:bg-charcoal/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" data-category="all" role="tab" aria-selected="true">All</button>
+        <button class="category-btn px-4 py-2 rounded-full text-xs font-semibold border border-charcoal/15 text-charcoal/70 hover:bg-charcoal/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" data-category="baking" role="tab" aria-selected="false">Baking</button>
+        <button class="category-btn px-4 py-2 rounded-full text-xs font-semibold border border-charcoal/15 text-charcoal/70 hover:bg-charcoal/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" data-category="productivity" role="tab" aria-selected="false">Productivity</button>
+        <button class="category-btn px-4 py-2 rounded-full text-xs font-semibold border border-charcoal/15 text-charcoal/70 hover:bg-charcoal/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta" data-category="crafts" role="tab" aria-selected="false">Crafts</button>
+      </div>
+
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" role="tabpanel">
+        <!-- Products loaded from Supabase or static fallback -->
+      </div>
+    </section>
+
+    <!-- ===== Email Capture ===== -->
+    <section class="scroll-mt-24 max-w-content mx-auto px-5 sm:px-8 lg:px-10 pb-14 sm:pb-20">
+      <div class="bg-gradient-to-br from-sage/5 to-sage/10 rounded-3xl border border-sage/15 p-8 sm:p-12 lg:p-16 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-sage/5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-terracotta/5 rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" aria-hidden="true"></div>
+        <div class="relative">
+          <span class="inline-flex items-center gap-1.5 bg-white/80 text-sage text-xs font-semibold tracking-wide uppercase px-3 py-1.5 rounded-full mb-5 shadow-sm">Free Download</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mb-3">Get a free sample from our collection</h2>
+          <p class="text-base sm:text-lg text-charcoal/70 max-w-xl mx-auto mb-8">Pick a category and we'll send you a free starter template. No spam, ever — just useful tools for your craft.</p>
+          <form class="max-w-md mx-auto flex flex-col sm:flex-row gap-3" id="email-capture-form">
+            <label for="email-capture" class="sr-only">Email address</label>
+            <div class="relative flex-1">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <svg class="w-4 h-4 text-charcoal/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <input id="email-capture" type="email" required placeholder="your@email.com" class="w-full pl-10 pr-5 py-3.5 rounded-full border border-sand/60 bg-white text-sm text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage" />
+            </div>
+            <button type="submit" class="bg-sage text-white px-7 py-3.5 rounded-full text-sm font-semibold hover:bg-sage/90 transition-colors whitespace-nowrap shadow-sm hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2 focus-visible:ring-offset-cream">
+              Send My Freebie
+            </button>
+          </form>
+          <p class="text-xs text-charcoal/40 mt-4 font-sans flex items-center justify-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            No spam. Unsubscribe anytime.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Blog Preview ===== -->
+    <section id="blog" class="scroll-mt-24 max-w-content mx-auto px-5 sm:px-8 lg:px-10 pb-14 sm:pb-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-sans text-xs tracking-[0.15em] text-terracotta uppercase font-semibold block mb-3">From the Journal</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">Tips, guides &amp; inspiration</h2>
+        </div>
+        <a href="/blog/" class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-terracotta-dark transition-colors">
+          View all posts
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <article class="bg-white rounded-2xl border border-sand/50 p-6 hover:shadow-md transition-shadow duration-300">
+          <span class="inline-flex items-center bg-sage/10 text-sage text-xs font-semibold px-2.5 py-1 rounded-full mb-3">Baking</span>
+          <h3 class="font-serif font-semibold text-lg text-charcoal mb-2 leading-snug">
+            <a href="/blog/sourdough-starter-tracking-guide.html" class="hover:text-terracotta transition-colors">How to Track Your Sourdough Starter for Perfect Bread Every Time</a>
+          </h3>
+          <p class="text-sm text-charcoal/60 leading-relaxed mb-4">Learn how to track feeding ratios, temperature, hydration, and rise times to achieve consistent, bakery-quality sourdough at home.</p>
+          <a href="/blog/sourdough-starter-tracking-guide.html" class="inline-flex items-center gap-1 text-sm font-medium text-terracotta hover:text-terracotta-dark transition-colors">Read more &rarr;</a>
+        </article>
+        <article class="bg-white rounded-2xl border border-sand/50 p-6 hover:shadow-md transition-shadow duration-300">
+          <span class="inline-flex items-center bg-terracotta/10 text-terracotta text-xs font-semibold px-2.5 py-1 rounded-full mb-3">Productivity</span>
+          <h3 class="font-serif font-semibold text-lg text-charcoal mb-2 leading-snug">
+            <a href="/blog/adhd-entrepreneur-productivity.html" class="hover:text-terracotta transition-colors">Building a Productivity System That Actually Works for ADHD Brains</a>
+          </h3>
+          <p class="text-sm text-charcoal/60 leading-relaxed mb-4">Standard productivity advice fails neurodivergent entrepreneurs. Here's what actually works — a framework built for how your brain works, not against it.</p>
+          <a href="/blog/adhd-entrepreneur-productivity.html" class="inline-flex items-center gap-1 text-sm font-medium text-terracotta hover:text-terracotta-dark transition-colors">Read more &rarr;</a>
+        </article>
+        <article class="bg-white rounded-2xl border border-sand/50 p-6 hover:shadow-md transition-shadow duration-300">
+          <span class="inline-flex items-center bg-sage/10 text-sage text-xs font-semibold px-2.5 py-1 rounded-full mb-3">Crafts</span>
+          <h3 class="font-serif font-semibold text-lg text-charcoal mb-2 leading-snug">
+            <a href="/blog/jewelry-inventory-tips.html" class="hover:text-terracotta transition-colors">Why Most Jewelry Makers Lose Money (And How to Fix It)</a>
+          </h3>
+          <p class="text-sm text-charcoal/60 leading-relaxed mb-4">The #1 reason jewelry businesses fail is not knowing their true costs. Learn how to track material costs, price correctly, and actually make a profit.</p>
+          <a href="/blog/jewelry-inventory-tips.html" class="inline-flex items-center gap-1 text-sm font-medium text-terracotta hover:text-terracotta-dark transition-colors">Read more &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="scroll-mt-24 max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 pb-14 sm:pb-20">
+      <div class="text-center mb-10">
+        <span class="font-sans text-xs tracking-[0.15em] text-terracotta uppercase font-semibold block mb-3">FAQ</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">Frequently asked questions</h2>
+      </div>
+      <div class="space-y-3">
+        <details class="group bg-white rounded-2xl border border-sand/50 p-5 sm:p-6 open:border-terracotta/20 open:shadow-sm transition-all cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-serif font-semibold text-charcoal text-base sm:text-lg">
+            What format are your products?
+            <svg class="w-4 h-4 text-charcoal/40 group-open:rotate-180 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-3 text-sm text-charcoal/70 leading-relaxed border-t border-sand/50 pt-3">Most of our products come as PDFs optimized for both printing and digital use in apps like GoodNotes, Notability, and Noteshelf. Some products include spreadsheet formats (Google Sheets, Excel). Each product page specifies what you'll receive.</p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-sand/50 p-5 sm:p-6 open:border-terracotta/20 open:shadow-sm transition-all cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-serif font-semibold text-charcoal text-base sm:text-lg">
+            How do I get my purchase after buying?
+            <svg class="w-4 h-4 text-charcoal/40 group-open:rotate-180 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-3 text-sm text-charcoal/70 leading-relaxed border-t border-sand/50 pt-3">After your purchase is confirmed via Paddle (our payment processor), you'll receive an email with your download link. You can also log in here with the same email to access all your purchases anytime.</p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-sand/50 p-5 sm:p-6 open:border-terracotta/20 open:shadow-sm transition-all cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-serif font-semibold text-charcoal text-base sm:text-lg">
+            What's your refund policy?
+            <svg class="w-4 h-4 text-charcoal/40 group-open:rotate-180 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-3 text-sm text-charcoal/70 leading-relaxed border-t border-sand/50 pt-3">Because these are digital downloads, all sales are final. However, if you run into any issues with your file, reach out and we'll make it right — your satisfaction matters to us.</p>
+        </details>
+        <details class="group bg-white rounded-2xl border border-sand/50 p-5 sm:p-6 open:border-terracotta/20 open:shadow-sm transition-all cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-serif font-semibold text-charcoal text-base sm:text-lg">
+            How does the free sample work?
+            <svg class="w-4 h-4 text-charcoal/40 group-open:rotate-180 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-3 text-sm text-charcoal/70 leading-relaxed border-t border-sand/50 pt-3">Enter your email above and we'll send you a free starter template from our collection. You'll also get occasional updates when we release new products — but you can unsubscribe at any time.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== Final CTA ===== -->
+    <section class="max-w-content mx-auto px-5 sm:px-8 lg:px-10 pb-14 sm:pb-20">
+      <div class="bg-charcoal rounded-3xl p-8 sm:p-12 lg:p-16 text-center text-white">
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold mb-4">Tools that help you make better things</h2>
+        <p class="text-base sm:text-lg text-white/70 max-w-lg mx-auto mb-8">Browse our collection of thoughtfully crafted digital products — each one designed to solve a real problem for people who make things.</p>
+        <a href="#products" class="inline-flex items-center gap-2 bg-terracotta text-white px-8 py-4 rounded-full text-base font-semibold hover:bg-terracotta-light transition-colors shadow-lg hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal">
+          Browse All Products
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <p class="text-sm text-white/40 mt-4 flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Instant download &middot; PDF &amp; digital formats &middot; No account needed
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="border-t border-sand/60">
+    <div class="max-w-content mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
+        <div class="lg:col-span-1">
+          <a href="/" class="font-serif text-xl font-semibold text-charcoal hover:text-terracotta transition-colors">Digital Harvest Co.</a>
+          <p class="text-sm text-charcoal/50 mt-2 max-w-xs">Thoughtfully crafted digital products for makers, bakers, and creators. Built with care in every pixel.</p>
+        </div>
+        <div>
+          <h4 class="font-sans text-xs tracking-[0.15em] uppercase text-charcoal/50 font-semibold mb-4">Products</h4>
+          <ul class="space-y-3 text-sm text-charcoal/60">
+            <li><a href="#products" class="hover:text-terracotta transition-colors">All Products</a></li>
+            <li><a href="#products" data-category="baking" class="hover:text-terracotta transition-colors">Baking</a></li>
+            <li><a href="#products" data-category="productivity" class="hover:text-terracotta transition-colors">Productivity</a></li>
+            <li><a href="#products" data-category="crafts" class="hover:text-terracotta transition-colors">Crafts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-sans text-xs tracking-[0.15em] uppercase text-charcoal/50 font-semibold mb-4">Resources</h4>
+          <ul class="space-y-3 text-sm text-charcoal/60">
+            <li><a href="/blog/" class="hover:text-terracotta transition-colors">Blog</a></li>
+            <li><a href="/my-downloads.html" class="hover:text-terracotta transition-colors">My Downloads</a></li>
+            <li><a href="#faq" class="hover:text-terracotta transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-sans text-xs tracking-[0.15em] uppercase text-charcoal/50 font-semibold mb-4">Connect</h4>
+          <ul class="space-y-3 text-sm text-charcoal/60">
+            <li><a href="mailto:hello@digitalharvest.co" class="hover:text-terracotta transition-colors">hello@digitalharvest.co</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-sand/50 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-charcoal/40">
+        <p>&copy; 2026 Digital Harvest Co. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:text-charcoal/60 transition-colors">Privacy</a>
+          <a href="#" class="hover:text-charcoal/60 transition-colors">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://cjzbsqbxbaxtsficmpko.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqemJzcWJ4YmF4dHNmaWNtcGtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyMzYzNjgsImV4cCI6MjA5OTgxMjM2OH0.kGkN7mA4faBClqVQ0onm8wvKt8RYGE5-i5yECbCBzL0';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // ===== Static product fallback (used before Supabase is seeded) =====
+    const STATIC_PRODUCTS = [
+      {
+        id: 1, name: "Sourdough Artisan's Baking Log & Starter Tracker",
+        slug: 'sourdough-baking-log', price: 8.00, compare_at: 12.00,
+        description: 'Track hydration, temperature, fermentation timing, and starter health. 18 pages.',
+        category: 'baking', category_name: 'Baking', featured: true,
+        paddle_id: 'pri_sourdough_001'
+      },
+      {
+        id: 2, name: 'ADHD Entrepreneur Focus OS',
+        slug: 'adhd-entrepreneur-focus-os', price: 14.00,
+        description: 'A workflow system built for neurodivergent solopreneurs. Priority matrices, close-the-loop checklists.',
+        category: 'productivity', category_name: 'Productivity', featured: true,
+        paddle_id: 'pri_adhd_001'
+      },
+      {
+        id: 3, name: "Jewelry Maker's Inventory & Costing Tracker",
+        slug: 'jewelry-inventory-tracker', price: 19.00,
+        description: 'Track material costs, bead inventory, profit margins, and suppliers. Know your true costs.',
+        category: 'crafts', category_name: 'Crafts', featured: false,
+        paddle_id: 'pri_jewelry_001'
+      },
+      {
+        id: 4, name: 'Sourdough Troubleshooting Quick Reference',
+        slug: 'sourdough-troubleshooting-ref', price: 3.00,
+        description: 'One-page cheat sheet diagnosing flat bread, dense crumb, gummy texture, and over-proofing.',
+        category: 'baking', category_name: 'Baking', featured: false,
+        paddle_id: 'pri_sourdough_ref_001'
+      },
+      {
+        id: 5, name: 'Weekly Priority Matrix Planner',
+        slug: 'weekly-priority-planner', price: 6.00,
+        description: 'A simple weekly planner focused on priority-setting and task closure for busy entrepreneurs.',
+        category: 'productivity', category_name: 'Productivity', featured: false,
+        paddle_id: 'pri_planner_001'
+      },
+      {
+        id: 6, name: 'Bead Inventory Log Sheet',
+        slug: 'bead-inventory-log', price: 5.00,
+        description: 'Track your bead and finding inventory by type, size, color, and quantity. Printable and digital.',
+        category: 'crafts', category_name: 'Crafts', featured: false,
+        paddle_id: 'pri_bead_001'
+      }
+    ];
+
+    let currentCategory = 'all';
+    let products = [];
+
+    async function loadProducts() {
+      try {
+        const { data, error } = await supabaseClient
+          .from('products')
+          .select('id, name, slug, description, price, compare_at_price, featured, category_id, categories(name, slug)')
+          .eq('published', true)
+          .order('featured', { ascending: false });
+
+        if (error) throw error;
+        products = data?.map(p => ({
+          id: p.id, name: p.name, slug: p.slug, price: p.price, compare_at: p.compare_at_price,
+          description: p.description, featured: p.featured, category: p.categories?.slug || 'general',
+          category_name: p.categories?.name || 'General', paddle_id: null
+        })) || [];
+      } catch {
+        products = STATIC_PRODUCTS;
+      }
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = currentCategory === 'all'
+        ? products : products.filter(p => p.category === currentCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p class="col-span-full text-center text-charcoal/50 py-12">No products in this category yet. Check back soon!</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <a href="/product.html?slug=${p.slug}" class="block bg-white rounded-2xl border border-sand/50 p-6 hover:shadow-md transition-all duration-300 product-card">
+          <div class="w-full h-40 rounded-xl bg-gradient-to-br from-cream-light to-sand/40 flex items-center justify-center mb-4 border border-sand/30">
+            <svg class="w-10 h-10 text-charcoal/20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+          </div>
+          <span class="inline-flex items-center bg-${p.category === 'baking' ? 'sage' : p.category === 'productivity' ? 'terracotta' : 'sage'}/10 text-${p.category === 'baking' ? 'sage' : p.category === 'productivity' ? 'terracotta' : 'sage'} text-xs font-semibold px-2.5 py-0.5 rounded-full mb-3">${p.category_name}</span>
+          <h3 class="font-serif font-semibold text-lg text-charcoal mb-1.5">${p.name}</h3>
+          <p class="text-sm text-charcoal/60 leading-relaxed mb-4">${p.description}</p>
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl font-serif font-bold text-charcoal">$${p.price.toFixed(2)}</span>
+            ${p.compare_at ? `<span class="text-sm text-charcoal/40 line-through">$${p.compare_at.toFixed(2)}</span>` : ''}
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // ===== Category filters =====
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.category-btn').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        currentCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
+
+    // ===== Email capture =====
+    document.getElementById('email-capture-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email-capture').value;
+      const btn = e.target.querySelector('button');
+      const originalText = btn.textContent;
+
+      try {
+        btn.textContent = 'Sending...';
+        btn.disabled = true;
+        const { error } = await supabaseClient
+          .from('subscribers')
+          .insert({ email });
+        if (error) throw error;
+        btn.textContent = 'Check your inbox!';
+        btn.classList.replace('bg-sage', 'bg-green-600');
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.replace('bg-green-600', 'bg-sage');
+          btn.disabled = false;
+          e.target.reset();
+        }, 3000);
+      } catch {
+        btn.textContent = 'Something went wrong';
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }, 2000);
+      }
+    });
+
+    loadProducts();
+  </script>
+</body>
+</html>
