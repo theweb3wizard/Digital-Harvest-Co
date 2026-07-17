@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #F7F4ED;
+  --color-sage: #7A8B6B;
+  --color-terracotta: #C1664D;
+  --color-charcoal: #2C2C2C;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Lora', ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+}
