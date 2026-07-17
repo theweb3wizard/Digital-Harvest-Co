@@ -20,7 +20,7 @@ export default function PaddleLoader() {
     if (window.Paddle) return
 
     const script = document.createElement('script')
-    script.src = 'https://cdn.paddle.com/paddle/paddle.js'
+    script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'
     script.async = true
     script.onload = () => {
       window.Paddle!.Environment.set('PASSTHROUGH')

@@ -1,0 +1,2 @@
+[    9313ms] TypeError: window.Paddle.Initialize is not a function
+    at e.onload (https://digital-harvest-co.vercel.app/_next/static/chunks/2u34cj_d8zizc.js:3:4048)
